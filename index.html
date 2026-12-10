@@ -209,5 +209,31 @@ function renderAll(){
   run();
 }
 </script>
+<!-- sj-tour: 사용법 안내 (공용 /tour/tour.js) -->
+<script>
+window.SJ_TOUR={key:'reddit-issue',
+page:()=>{const b=document.querySelector('.tabs .tab[aria-selected="true"]');return b?b.dataset.t:'hot'},
+pages:{
+hot:{label:'① 오늘의 화제',steps:[
+{sel:'#app .lag',k:'용도',h:'주가 신호가 아닙니다',p:'미국 개인투자자가 지금 무엇을 이야기하는지, 그 이유가 된 기사가 무엇인지 빠르게 파악하는 용도입니다.'},
+{sel:'#guide',k:'번역',h:'영문 기사 자동 번역 설정',p:'Chrome에서 \'항상 영어 번역\'을 한 번 켜 두면 영문 기사가 바로 한국어로 열립니다. 다 읽었으면 상자의 [다시 보지 않기]로 숨길 수 있습니다.'},
+{sel:'#app .tabs',k:'탭',h:'네 가지 보기',p:'① 오늘의 화제 · ② 서학개미 관심 · ③ 한국 연관 종목 · ④ 기사 모아보기. 탭마다 처음 들어가면 짧은 안내가 나옵니다.'},
+{sel:'#pane .card',k:'종목',h:'종목 카드',p:'종목명, Reddit 24시간 언급 수와 전일 대비 배율(‘배’), 최신 기사 3건입니다. 🚨 급증은 15회 이상·시장 대비 2배 이상 늘어난 종목입니다.'},
+{sel:'#pane .card .rd',k:'Reddit',h:'Reddit 글 보기',p:'주황 버튼을 누르면 최근 1주일 Reddit 글을 Google 검색으로 엽니다.'},
+{sel:'#pane .card .arts',k:'기사',h:'기사 제목',p:'AI(인공지능)가 번역한 한국어 제목입니다. 누르면 번역 화면으로 열리고, [원문 열기]는 영문 원문입니다. \'유료\'는 구독해야 전문을 볼 수 있는 출처입니다.'}]},
+seohak:{label:'② 서학개미 관심',steps:[
+{sel:'#pane .lead',k:'서학개미',h:'서학개미 관심 종목',p:'한국 개인투자자가 많이 보유한 미국 종목입니다 (목록은 월 1회 수동 점검). Reddit 언급이 많은 순서로 정렬됩니다.'},
+{sel:'#pane .card',k:'카드',h:'종목 카드',p:'Reddit 언급 수와 최신 기사를 확인합니다. 고객 상담 전 화제 확인용으로 쓰세요.'}]},
+korea:{label:'③ 한국 연관 종목',steps:[
+{sel:'#pane .lead',k:'연관',h:'한국 기업과 연결된 미국 종목',p:'이 종목들의 뉴스는 카드 안 파란 띠에 적힌 한국 기업 주가에도 영향을 줄 수 있습니다.'},
+{sel:'#pane .card .kr',k:'🇰🇷',h:'연관 한국 기업',p:'어떤 한국 기업과 왜 연결되는지 한 줄로 적었습니다.'}]},
+all:{label:'④ 기사 모아보기',steps:[
+{sel:'#q',k:'검색',h:'기사 검색',p:'한국어·영문 제목에서 찾습니다 (예: 엔비디아, 실적, HBM).'},
+{sel:'#pane [data-tk]',k:'종목',h:'종목별로 거르기',p:'종목 버튼을 누르면 그 종목 기사만 봅니다. [전체]로 돌아갑니다.'},
+{sel:'#pane .row',k:'기사',h:'시간순 기사 목록',p:'최신 기사부터 시간순입니다. 왼쪽에 발행 시각(한국 시간)과 관련 종목이 나옵니다.'}]}
+}};
+</script>
+<script src="/tour/tour.js?v=1" defer></script>
+<!-- /sj-tour -->
 </body>
 </html>
